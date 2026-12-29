@@ -1,6 +1,6 @@
 # Machine Learning Models
 
-A collection of nine hands-on machine learning experiments covering data preprocessing, anomaly detection, imbalanced classification, image classification, regression, and sales and demand forecasting. Project folders contain the code and, where available, notes on approach, results and limitations.
+A collection of ten hands-on machine learning experiments covering data preprocessing, anomaly detection, imbalanced classification, image classification, regression, and sales and demand forecasting. Project folders contain the code and, where available, notes on approach, results and limitations.
 
 ## 01 — Air Quality Data Preprocessing
 
@@ -49,6 +49,10 @@ Forecasting daily sales for each store × product-family combination in Kaggle's
 ## 09 — Dynamic Pricing
 `09_Dynamic_Pricing/`
 Predicting units sold from retail store inventory data to support pricing and inventory decisions. A LightGBM Poisson regressor uses price, competitor price and their difference, discount, promotion, calendar features, per product-store sales lag 1, lag 7 and 7-day average sales, inventory level, and category, region, weather and seasonality, with a monotonic constraint on price. Data is split chronologically 70/15/15 into train/validation/test, and the model is evaluated with MAE and RMSE against a 7-day average baseline, with the top eight feature importances reported. Automatic price selection is not yet implemented.
+
+## 10 — Crop Yield Prediction
+`10_Predict_Crop_Yield/`
+Compares a Decision Tree and a Random Forest for predicting crop yield (`Yield_kg_per_ha`) from the crop, state, season, year and other columns in `crop_yield.csv`. The pipeline imputes missing values (median for numeric features, most frequent for categorical ones), one-hot encodes categorical features, and uses a chronological split by year — roughly the earliest 80% of years for training and the latest years for testing — evaluating MAE, MSE, RMSE and R². In the saved results, Random Forest performed better on the held-out later years (MAE 459.12, RMSE 871.28, test R² 0.735) than the Decision Tree (MAE 520.00, RMSE 1009.94, test R² 0.644); both models' training R² values (about 0.95) are much higher than their test R², so generalisation to later years is considerably weaker.
 
 ## Tech Stack
 - Python
